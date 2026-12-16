@@ -46,3 +46,60 @@ const nav = document.querySelector(".nav");
 menuButton.addEventListener("click", () => {
   nav.classList.toggle("open");
 });
+
+async function loadRepos() {
+    const container = document.getElementById("repos-container");
+
+    container.textContent = "Loading...";
+
+    try {
+        const response = await fetch(
+            "https://api.github.com/users/Reethaaa/repos"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to load repositories");
+        }
+
+        const repos = await response.json();
+
+        repos.sort((a, b) => b.stargazers_count - a.stargazers_count);
+
+        container.innerHTML = "";
+
+        repos.slice(0, 10).forEach(repo => {
+            const card = document.createElement("div");
+            card.className = "repo-card";
+
+            const name = document.createElement("h3");
+            name.textContent = repo.name;
+
+            const description = document.createElement("p");
+            description.textContent =
+                repo.description || "No description yet";
+
+            const language = document.createElement("p");
+            language.textContent =
+                "Language: " + (repo.language || "Not specified");
+
+            const stars = document.createElement("p");
+            stars.textContent = "⭐ Stars: " + repo.stargazers_count;
+
+            const link = document.createElement("a");
+            link.textContent = "View Repository";
+            link.href = repo.html_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            card.append(name, description, language, stars, link);
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.textContent =
+            "Unable to load repositories. Please try again later.";
+    }
+}
+
+loadRepos();
+
