@@ -102,3 +102,32 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
+/* Dark Mode */
+body.dark {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+body.dark nav {
+    background-color: #222222;
+}
+
+body.dark section {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark a {
+    color: #80cbc4;
+}
+
+#theme-toggle {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #444;
+    color: white;
+}
+
