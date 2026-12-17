@@ -172,4 +172,15 @@ body.dark a {
 #contactForm small {
     color: red;
 }
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+    outline: 3px solid blue;
+    outline-offset: 3px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
