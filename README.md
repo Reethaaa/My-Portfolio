@@ -40,3 +40,23 @@ Reetha S
 
 ### Developer
 Reetha S
+## Week 4 Internship Project - SkillMe
+
+### Features
+- Contact Form with JavaScript Validation
+- Name, Email and Message Fields
+- Error and Success Messages
+- Keyboard Accessibility
+- Visible Focus Styles
+- Improved SEO
+
+### Technologies Used
+- HTML
+- CSS
+- JavaScript
+
+### What I Learned
+- Form Validation
+- Web Accessibility
+- SEO Optimization
+- Website Deployment
