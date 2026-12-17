@@ -130,4 +130,46 @@ body.dark a {
     background-color: #444;
     color: white;
 }
+#contact {
+    padding: 40px 20px;
+}
+
+#contactForm {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#contactForm input,
+#contactForm textarea {
+    padding: 12px;
+    border: 1px solid #888;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#contactForm textarea {
+    min-height: 120px;
+}
+
+#contactForm button {
+    padding: 12px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus,
+#contactForm button:focus {
+    outline: 3px solid blue;
+}
+
+#contactForm small {
+    color: red;
+}
 
