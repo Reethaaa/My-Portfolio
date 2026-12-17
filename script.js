@@ -123,5 +123,43 @@ themeToggle.addEventListener("click", () => {
         themeToggle.textContent = "🌙 Dark Mode";
     }
 });
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    let valid = true;
+
+    document.getElementById("nameError").textContent = "";
+    document.getElementById("emailError").textContent = "";
+    document.getElementById("messageError").textContent = "";
+    document.getElementById("successMessage").textContent = "";
+
+    if (name === "") {
+        document.getElementById("nameError").textContent = "Please enter your name";
+        valid = false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("emailError").textContent = "Enter a valid email";
+        valid = false;
+    }
+
+    if (message.length < 20) {
+        document.getElementById("messageError").textContent = "Message must be at least 20 characters";
+        valid = false;
+    }
+
+    if (valid) {
+        document.getElementById("successMessage").textContent =
+            "Your message has been submitted successfully!";
+
+        form.reset();
+    }
+});
 
 
